@@ -1,31 +1,50 @@
-    let input = document.getElementById('input')
-    let opearators = document.querySelectorAll('.op')
-  
-  
+let input = document.getElementById('input');
 
-     function show(val)
-    {
-      input.value +=(val)
+input.readOnly = true;
+
+function show(val) {
+  if (input.value === "Error") {
+    input.value = "";
+  }
+
+  input.value += val;
+}
+
+function clearDisplay() {
+  input.value = "";
+}
+
+function calculate() {
+  let expression = input.value;
+
+  if (expression === "") {
+    return;
+  }
+
+  if (!/^[0-9+\-*/%.]+$/.test(expression)) {
+    input.value = "Error";
+    return;
+  }
+
+  try {
+    let result = eval(expression);
+
+    if (!Number.isFinite(result)) {
+      input.value = "Error";
+      return;
     }
-    function clearDisplay()
-    {
-      input.value = ""
-    }
-    function calculate()
-    {
-      try{
-      input.value = eval(input.value)
-      }
-      catch{
-        input.value = "SyntaxError"
-      }
-    }
-    function clearLastElement()
-    {
-      input.value = input.value.slice(0,-1)
-    }
-    
-    input.addEventListener('keypress' ,function(event){
-       event.preventDefault()
-    }
-    )
+
+    input.value = result;
+  } catch {
+    input.value = "Error";
+  }
+}
+
+function clearLastElement() {
+  if (input.value === "Error") {
+    input.value = "";
+    return;
+  }
+
+  input.value = input.value.slice(0, -1);
+}
